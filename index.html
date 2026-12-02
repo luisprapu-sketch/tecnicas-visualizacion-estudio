@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Técnicas de Visualización · Guía de estudio</title>
+<style>
+:root{
+  --bg:#f7f6f2; --card:#fff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e4e2dc;
+  --acc:#0072B2; --acc2:#E69F00; --ok:#1a8f5a; --ko:#c8412b; --soft:#eef4f9;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:#13213a;color:#fff;padding:22px 20px 0}
+header h1{margin:0;font-size:1.5rem;font-weight:700}
+header p{margin:4px 0 14px;color:#b9c4d6;font-size:.95rem}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap}
+nav.tabs button{background:transparent;border:0;color:#b9c4d6;padding:10px 16px;font-size:.95rem;cursor:pointer;border-radius:8px 8px 0 0;font-weight:600}
+nav.tabs button.on{background:var(--bg);color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:24px 18px 60px}
+.view{display:none}.view.on{display:block}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:24px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.side{position:static!important}}
+.side{position:sticky;top:12px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.side a{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:.9rem}
+.side a:hover{background:var(--soft)}
+.side a .ck{font-size:.8rem;color:var(--ok)}
+.prog{font-size:.8rem;color:var(--muted);padding:6px 10px}
+.bar{height:6px;background:var(--line);border-radius:4px;margin:0 10px 8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:.3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:18px}
+.card h2{margin:0 0 4px;font-size:1.2rem}
+.card h2 .n{display:inline-block;background:var(--acc);color:#fff;border-radius:6px;font-size:.8rem;padding:2px 8px;margin-right:8px;vertical-align:2px}
+.card .sub{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+.card ul{margin:6px 0;padding-left:20px}.card li{margin:3px 0}
+.exam{background:#fff8e8;border-left:4px solid var(--acc2);padding:10px 14px;border-radius:6px;margin-top:12px;font-size:.93rem}
+.exam b:first-child{color:#9a6a00}
+.done-btn{float:right;font-size:.8rem;border:1px solid var(--line);background:#fff;border-radius:20px;padding:4px 12px;cursor:pointer}
+.done-btn.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.rank{list-style:none;padding:0!important;counter-reset:r}
+.rank li{display:flex;align-items:center;gap:10px;margin:4px 0}
+.rank li span.lbl{width:230px;font-size:.88rem}
+.rank li i{height:12px;background:var(--acc);border-radius:3px;display:block}
+.sw{display:flex;height:22px;border-radius:5px;overflow:hidden;margin:4px 0 10px}.sw i{flex:1}
+.tag{display:inline-block;background:var(--soft);color:var(--acc);border-radius:20px;padding:1px 9px;font-size:.78rem;margin:2px 2px 0 0;font-weight:600}
+svg.chart{width:100%;max-width:460px;height:auto;background:#fff;display:block}
+svg.chart text{font-family:Georgia,serif;font-size:10px;fill:#222}
+svg.chart .t{font-size:11.5px}
+/* práctica */
+.subtabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.subtabs button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 16px;cursor:pointer;font-weight:600}
+.subtabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:#fff}
+.q .hd{font-weight:600;margin-bottom:8px}
+.q .tm{font-size:.75rem;color:var(--muted);font-weight:500}
+.q label{display:block;padding:7px 10px;border-radius:8px;cursor:pointer;border:1px solid transparent;margin:3px 0}
+.q label:hover{background:var(--soft)}
+.q input{margin-right:8px}
+.q label.right{background:#e3f4ea;border-color:var(--ok)}
+.q label.wrong{background:#fbe6e2;border-color:var(--ko)}
+.q .ex{display:none;margin-top:8px;font-size:.9rem;background:var(--soft);padding:8px 12px;border-radius:8px}
+.q.graded .ex{display:block}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:11px 20px;font-size:1rem;font-weight:600;cursor:pointer}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+select{padding:9px;border-radius:8px;border:1px solid var(--line);font-size:.95rem}
+.score{position:sticky;top:8px;z-index:5;background:#13213a;color:#fff;border-radius:12px;padding:14px 18px;margin-bottom:14px;display:none}
+.score b{font-size:1.4rem}
+.reveal{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.reveal.on{display:block}
+.pill{font-size:.75rem;padding:2px 8px;border-radius:10px;background:#eee;margin-left:6px}
+.legend-dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <pattern id="h1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#222" stroke-width="1"/></pattern>
+    <pattern id="h2" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r=".9" fill="#222"/></pattern>
+    <pattern id="h3" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#222" stroke-width="1"/></pattern>
+  </defs>
+</svg>
+
+<header>
+  <h1>Técnicas de Visualización · Guía de estudio</h1>
+  <p>13 temas resumidos + práctica con el mismo formato que el examen final</p>
+  <nav class="tabs">
+    <button data-v="teoria" class="on">📘 Teoría</button>
+    <button data-v="chuleta">🧭 ¿Qué gráfico uso?</button>
+    <button data-v="practica">✍️ Práctica tipo examen</button>
+  </nav>
+</header>
+
+<main>
+<!-- ================= TEORÍA ================= -->
+<section id="teoria" class="view on">
+<div class="layout">
+<aside class="side">
+  <div class="prog" id="progTxt">Progreso: 0/13</div>
+  <div class="bar"><i id="progBar"></i></div>
+  <div id="sideLinks"></div>
+</aside>
+<div>
+
+<div class="card" style="background:#13213a;color:#fff;border:0">
+  <h2 style="color:#fff">Cómo es el examen</h2>
+  <div class="grid2" style="margin-top:10px">
+    <div><b>Parte A · 3,4 pts</b><br>20 preguntas tipo test, 1 correcta. Cada fallo resta 1/3 del valor de la pregunta. Si no lo sabes, déjala en blanco.</div>
+    <div><b>Parte B · 3,2 pts</b><br>2 escenarios con una tabla de datos: dibuja el gráfico que mejor responde la pregunta y <u>justifica</u> por qué.</div>
+    <div><b>Parte C · 3,4 pts</b><br>6 gráficos: di si tienen algún problema y cómo arreglarlo.</div>
+    <div><b>Truco general</b><br>Casi todo se responde con 3 ideas: <i>jerarquía de Cleveland-McGill</i>, <i>respetar los datos</i> (cero, orden, escala) y <i>no meter ruido</i> (3D, tramas, color sin sentido).</div>
+  </div>
+</div>
+
+<div class="card" data-t="1"><button class="done-btn">Lo domino</button>
+<h2><span class="n">T1</span>Introducción</h2>
+<p class="sub">Qué es visualizar y por qué salen malos gráficos</p>
+<ul>
+<li>Los datos pueden comunicarse con una <b>tabla</b>, una <b>frase</b> o un <b>gráfico</b>. El gráfico es la forma más natural e impactante de revelar el mensaje y hacer que la audiencia se implique… pero también sirve para <b>mentir</b>.</li>
+<li>Está en todas partes: prensa, infografías, apps, informes anuales, artículos científicos, facturas.</li>
+<li>Problemas típicos: bajo contraste, colores chillones, categorías apiñadas, barras no proporcionales.</li>
+<li><b>Por qué se hacen malos gráficos</b>: (1) falta de formación cuantitativa de los diseñadores, (2) creencia de que los datos son aburridos → adornos, (3) creencia de que el público no lo entenderá, (4) se hacen en <b>piloto automático</b> (el gráfico que sugiere Excel).</li>
+<li>Qué hacer: mensaje claro, respetar los datos, elegir el gráfico adecuado y la herramienta adecuada.</li>
+</ul>
+</div>
+
+<div class="card" data-t="2"><button class="done-btn">Lo domino</button>
+<h2><span class="n">T2</span>Tareas perceptivas elementales</h2>
+<p class="sub">Cleveland y McGill (1984): qué codificaciones leemos con más precisión</p>
+<p>Visualizar = <b>codificar</b> datos → el usuario los <b>decodifica</b>. Ranking de precisión (de mejor a peor):</p>
+<ol class="rank">
+<li><span class="lbl">1. Posición en escala común</span><i style="width:100%;max-width:220px"></i></li>
+<li><span class="lbl">2. Posición en escalas no alineadas</span><i style="width:88%;max-width:194px"></i></li>
+<li><span class="lbl">3. Longitud · dirección · ángulo</span><i style="width:72%;max-width:158px"></i></li>
+<li><span class="lbl">4. Área</span><i style="width:55%;max-width:121px"></i></li>
+<li><span class="lbl">5. Volumen · curvatura</span><i style="width:38%;max-width:84px"></i></li>
+<li><span class="lbl">6. Sombreado · saturación del color</span><i style="width:22%;max-width:48px"></i></li>
+</ol>
+<div class="grid2">
+<div><ul>
+<li><b>Área</b>: si duplicas el radio, el área se multiplica por <b>4</b> (A = πr²).</li>
+<li><b>Volumen</b>: si duplicas la arista, el volumen se multiplica por <b>8</b> (V = L³). Ningún gráfico estándar debería pedir leer volumen (cuidado con el 3D).</li>
+<li>Barras de distinto <b>ancho</b> → te obligan a leer área en vez de longitud.</li>
+<li>La saturación se percibe según los colores de alrededor (engaña).</li>
+</ul></div>
+<div><b>Rediseños clásicos</b><ul>
+<li>Pie chart (ángulo) → <b>barras o lollipop</b> (posición/longitud).</li>
+<li>Barras apiladas (no alineadas) → <b>barras agrupadas</b> (escala común).</li>
+<li>Mapa coroplético (saturación) → gráfico de puntos/barras si importa la precisión.</li>
+</ul></div>
+</div>
+<div class="grid2" id="pieVsBar"></div>
+<div class="exam"><b>En el examen:</b> «¿Qué tarea tiene mayor precisión?» → <b>posición en una escala común</b>. La de menor: <b>saturación/sombreado</b>.</div>
+</div>
+
+<div class="card" data-t="3"><button class="done-btn">Lo domino</button>
+<h2><span class="n">T3</span>Abstracción de datos</h2>
+<p class="sub">Elementos visuales, tipos de datos, escalas, ejes y usos del color</p>
+<div class="grid2">
+<div>
+<b>Elementos visuales (estéticas)</b>: posición (x, y), color, forma, tamaño, grosor y tipo de línea.<br><br>
+<b>Escala</b> = la función que <b>mapea datos → elementos visuales</b> (un valor ↔ una posición, un color, una forma…).<br><br>
+<b>Ejes</b>: cartesianos (lineales), no lineales (<b>logarítmico</b> para datos de varios órdenes de magnitud o multiplicativos; <b>raíz cuadrada</b>, útil cuando hay ceros) y curvos (<b>polares</b>, para datos cíclicos: meses, horas, dirección del viento).
+</div>
+<div>
+<table>
+<tr><th>Tipo</th><th>Ejemplo</th></tr>
+<tr><td>Cuantitativa continua</td><td>1.3, 5.7, 83</td></tr>
+<tr><td>Cuantitativa discreta</td><td>1, 2, 3, 4</td></tr>
+<tr><td>Nominal (sin orden)</td><td>perro, gato, pez</td></tr>
+<tr><td>Ordinal (con orden)</td><td>alto, medio, bajo</td></tr>
+<tr><td>Fecha/hora</td><td>2022-10-21 17:30</td></tr>
+<tr><td>Texto</td><td>tweet, reseña</td></tr>
+</table>
+</div>
+</div>
+<p style="margin-top:12px"><b>3 usos del color</b></p>
+<div class="grid2">
+<div><span class="tag">Distinguir</span> categorías sin orden (paleta categórica)<div class="sw"><i style="background:#E69F00"></i><i style="background:#56B4E9"></i><i style="background:#009E73"></i><i style="background:#CC79A7"></i><i style="background:#0072B2"></i></div>
+<span class="tag">Representar valores</span> secuencial (bajo→alto)<div class="sw"><i style="background:#f1eef6"></i><i style="background:#bdc9e1"></i><i style="background:#74a9cf"></i><i style="background:#2b8cbe"></i><i style="background:#045a8d"></i></div></div>
+<div><span class="tag">Representar valores</span> divergente (punto medio: 0, media…)<div class="sw"><i style="background:#2166ac"></i><i style="background:#92c5de"></i><i style="background:#f7f7f7"></i><i style="background:#f4a582"></i><i style="background:#b2182b"></i></div>
+<span class="tag">Resaltar</span> gris para el contexto + un color para lo importante<div class="sw"><i style="background:#ccc"></i><i style="background:#ccc"></i><i style="background:#D55E00"></i><i style="background:#ccc"></i><i style="background:#ccc"></i></div></div>
+</div>
+<div class="exam"><b>En el examen:</b> temperatura vs. media histórica con azul–blanco–rojo → <b>divergente</b>. Función de una escala → <b>mapear datos a elementos visuales</b>.</div>
+</div>
+
+<div class="card" data-t="4"><button class="done-btn">Lo domino</button>
+<h2><span class="n">T4</span>Visualizar cantidades</h2>
+<p class="sub">Barras, puntos y mapas de calor</p>
+<ul>
+<li><b>Barras</b>: siempre desde <b>0</b>. Si las etiquetas son largas, no las gires: usa <b>barras horizontales</b>.</li>
+<li><b>Ordena</b> las barras por longitud… <b>salvo que tengan un orden natural</b> (meses, grupos de edad, ordinales).</li>
+<li><b>Barras agrupadas</b>: dos variables categóricas. Lo que quieres comparar debe quedar <b>dentro del mismo grupo</b> (adyacente). Si cambias la pregunta, intercambia las variables. Alternativa: un panel por grupo (facetado).</li>
+<li><b>Barras apiladas</b>: útil cuando la suma total tiene sentido; solo la base de la primera barra está alineada.</li>
+<li><b>Gráfico de puntos</b>: alternativa a las barras; <b>no necesita empezar en 0</b> (codifica posición, no longitud). Ordena por valor.</li>
+<li><b>Mapa de calor</b>: usa el <b>color para codificar valores</b> en una cuadrícula y resaltar patrones (p. ej. países × años). Menos preciso, pero muy compacto.</li>
+</ul>
+</div>
+
+<div class="card" data-t="5"><button class="done-btn">Lo domino</button>
+<h2><span class="n">T5</span>Visualizar distribuciones</h2>
+<p class="sub">Cómo se reparten los valores de una variable numérica</p>
+<table>
+<tr><th>Gráfico</th><th>Qué es / cuándo</th><th>Ojo con…</th></tr>
+<tr><td><b>Histograma</b></td><td>Agrupa datos numéricos en <b>intervalos</b> (barras unidas).</td><td>La forma depende del <b>ancho del intervalo</b>.</td></tr>
+<tr><td><b>Densidad</b></td><td>Versión suavizada del histograma.</td><td><b>Kernel</b> = forma de la función de suavizado; <b>ancho de banda</b> = cuánto suaviza. Puede inventar valores imposibles (p. ej. longitudes negativas).</td></tr>
+<tr><td><b>ECDF</b></td><td>Proporción acumulada de datos ≤ x. No depende de intervalos.</td><td>Distribuciones muy asimétricas → <b>escala log</b>.</td></tr>
+<tr><td><b>Q-Q</b></td><td>Compara cuantiles de los datos con una distribución teórica (normal). Si caen en la diagonal, se ajustan.</td><td></td></tr>
+<tr><td><b>Boxplot</b></td><td><b>Mediana, cuartiles (caja = IQR), bigotes y atípicos</b>. Estándar para comparar muchos grupos.</td><td>Oculta multimodalidad.</td></tr>
+<tr><td><b>Violín</b></td><td>Densidad en espejo: más informativo que el boxplot (ve bimodalidad).</td><td>Necesita suficientes datos.</td></tr>
+<tr><td><b>Strip chart</b></td><td>Todos los puntos individuales (con <i>jitter</i>). Se puede combinar con violín.</td><td>Solapamiento con muchos datos.</td></tr>
+<tr><td><b>Ridgeline</b></td><td>Muchas densidades <b>superpuestas escalonadas</b> en el eje vertical. Ideal para muchas distribuciones o evolución en el tiempo.</td><td></td></tr>
+</table>
+<p style="margin-top:10px">Varias distribuciones: histograma apilado (malo: solo la base está alineada) → mejor densidades superpuestas (2 grupos) o un panel por grupo / ridgeline (3+).</p>
+<div class="exam"><b>Diferencia barras vs. histograma:</b> barras = datos <b>categóricos</b>; histograma = datos <b>numéricos agrupados en intervalos</b>.</div>
+</div>
+
+<div class="card" data-t="6"><button class="done-btn">Lo domino</button>
+<h2><span class="n">T6</span>Visualizar proporciones</h2>
+<p class="sub">Partes de un todo y proporciones anidadas</p>
+<table>
+<tr><th></th><th>Pie</th><th>Barras apiladas</th><th>Barras agrupadas</th></tr>
+<tr><td>Muestra proporciones de un todo</td><td>✔</td><td>✔</td><td></td></tr>
+<tr><td>Comparación rápida de proporciones relativas</td><td></td><td></td><td>✔</td></tr>
+<tr><td>Resalta fracciones simples (½, ⅓, ¼)</td><td>✔</td><td></td><td></td></tr>
+<tr><td>Bien con pocos datos</td><td>✔</td><td></td><td>✔</td></tr>
+<tr><td>El todo se divide en muchas partes</td><td></td><td></td><td>✔</td></tr>
+<tr><td>Múltiples proporciones / serie temporal</td><td></td><td>✔</td><td></td></tr>
+</table>
+<ul style="margin-top:10px">
+<li><b>Densidad apilada</b>: proporciones que cambian con una variable continua (p. ej. edad). Un grupo con cambios drásticos distorsiona a los demás → separarlos.</li>
+<li><b>Proporciones anidadas</b> (dos variables categóricas): <b>mosaico</b> (ancho y alto proporcionales), <b>treemap</b> (rectángulos anidados: <b>tamaño = cantidad, color = categoría u otra variable</b>), <b>pie anidado</b>, <b>conjuntos paralelos</b> (cuantos más cruces, peor → reordenar).</li>
+</ul>
+<div class="exam"><b>Ventaja del pie:</b> comparar proporciones <b>dentro de un todo</b> de forma sencilla. No es preciso ni sirve para jerarquías.</div>
+</div>
+
+<div class="card" data-t="7"><button class="done-btn">Lo domino</button>
+<h2><span class="n">T7</span>Asociaciones entre variables cuantitativas</h2>
+<ul>
+<li><b>Dispersión (scatter)</b>: relación entre 2 variables numéricas. Se añade una 3.ª con <b>color</b> o con <b>tamaño</b> (= <b>bubble chart</b>; el tamaño es menos preciso). Muchas variables → matriz de dispersión por pares.</li>
+<li><b>Correlograma</b>: matriz de coeficientes de correlación codificados con color (y tamaño para resaltar los fuertes).</li>
+<li><b>Reducción de dimensionalidad (ACP/PCA)</b>: resume muchas variables en pocas componentes (CP1, CP2) que se pueden dibujar en un scatter.</li>
+<li><b>Datos emparejados</b> (antes/después): scatter con la <b>diagonal x = y</b> (sin cambio) o…</li>
+<li><b>Slope chart</b>: une con una línea el valor de cada elemento en <b>dos momentos</b>; la pendiente muestra el cambio. Admite más de 2 mediciones.</li>
+</ul>
+</div>
+
+<div class="card" data-t="8"><button class="done-btn">Lo domino</button>
+<h2><span class="n">T8</span>Series temporales y tendencias</h2>
+<div class="grid2">
+<div><ul>
+<li><b>Gráfico de líneas</b>: el estándar para el tiempo. Quita los puntos para dar peso a la <b>tendencia</b> sobre los eventos.</li>
+<li>Rellenar el área: <b>solo si el eje empieza en 0</b>.</li>
+<li>Varias series: <b>etiqueta directamente</b> cada línea y quita la leyenda.</li>
+<li>2 variables a la vez en el tiempo → paneles apilados o <b>dispersión conectada</b> (usa color, etiquetas o flechas para marcar el sentido).</li>
+</ul></div>
+<div><ul>
+<li><b>Media móvil</b>: suaviza promediando subconjuntos consecutivos (al final o centrada en el periodo).</li>
+<li><b>LOESS</b>: regresión local ponderada; <b>splines</b>: curvas por tramos con nudos.</li>
+<li><b>Modelo analítico</b>: lineal, exponencial… Una exponencial en <b>escala log</b> se vuelve recta.</li>
+<li><b>Eliminar tendencia</b> para ver desviaciones.</li>
+<li><b>Descomposición</b>: tendencia + estacionalidad + residuo (ej.: curva de Keeling del CO₂).</li>
+</ul></div>
+</div>
+</div>
+
+<div class="card" data-t="9"><button class="done-btn">Lo domino</button>
+<h2><span class="n">T9</span>Datos geoespaciales</h2>
+<ul>
+<li><b>Proyecciones</b>: ortogonal (globo); <b>Mercator</b> conserva <b>ángulos</b> (útil para navegar: rumbo constante = recta) pero <b>distorsiona las áreas cerca de los polos</b> (Groenlandia gigante); <b>Goode homolosina</b> conserva <b>áreas</b>.</li>
+<li>No reescales regiones «para que quepan» (Alaska es mucho más grande de lo que suele pintarse).</li>
+<li><b>Capas</b>: mapa base + datos (puntos, líneas, áreas) usando los mismos elementos visuales del T3.</li>
+<li><b>Coroplético</b>: colorea cada región según un valor. Usa escala secuencial; los <b>rangos</b> facilitan la lectura. Problema: regiones grandes y poco pobladas dominan visualmente.</li>
+<li><b>Cartograma</b>: deforma el tamaño de cada región según la variable (p. ej. <b>población</b>). Variante: <b>mapa de mosaico</b> (cada región = un cuadrado igual) y <b>pequeños múltiplos</b>.</li>
+</ul>
+</div>
+
+<div class="card" data-t="10"><button class="done-btn">Lo domino</button>
+<h2><span class="n">T10</span>Percepción</h2>
+<div class="grid2">
+<div>
+<b>Procesamiento visual en 3 etapas</b><br>
+1) <b>Preatentiva</b>: paralela, ~200 ms, automática (color, orientación, tamaño, movimiento). 2) <b>Patrones</b>: agrupación; aquí actúa la <b>Gestalt</b>. 3) <b>Objetos</b>: 1–3 a la vez, guiada por la tarea.<br>
+<b>Memoria de trabajo</b>: solo 1–3 objetos → las leyendas lejanas cuestan; <b>anota directamente</b>.<br><br>
+<b>Efectividad del canal</b> = 5 factores:
+<ul>
+<li><b>Precisión</b>: con qué exactitud se lee (Cleveland-McGill; <b>ley de Stevens</b> P = k·Eⁿ: el área y el volumen se subestiman).</li>
+<li><b>Discriminabilidad</b>: cuántos niveles distintos se distinguen. Luminosidad 4–7, tono 6–12, tamaño 3–5, orientación ~4, posición ∞.</li>
+<li><b>Prominencia</b>: capacidad de atraer la atención (pop-out).</li>
+<li><b>Separabilidad</b>: separables (posición + color) vs. <b>integrales</b> (ancho + alto, luminosidad + saturación).</li>
+<li><b>Agrupabilidad</b>: leyes de la Gestalt.</li>
+</ul>
+</div>
+<div>
+<b>Demasiadas categorías (alta cardinalidad)</b>: <b>agregar</b> (pierdes detalle), <b>filtrar</b> (pierdes contexto) o <b>facetar</b> (ocupa espacio).<br><br>
+<b>Ojo humano</b>: <b>fóvea</b> (1–2°, máxima agudeza), <b>movimientos sacádicos</b> (3–4/s; lo importante arriba a la izquierda), <b>punto ciego</b>.<br><br>
+<b>Ilusiones</b>: retícula de Hermann (inhibición lateral) → cuadrículas suaves; <b>efecto Moiré</b> → <b>evita tramas y texturas</b>.<br><br>
+<b>Gestalt</b>: <b>proximidad</b> (cerca = grupo), <b>semejanza</b> (parecido = grupo), <b>cierre</b> (completamos figuras incompletas), <b>continuidad</b> (seguimos líneas suaves), conexión, recinto común, figura-fondo.
+</div>
+</div>
+<div class="exam"><b>Preguntas típicas:</b> discriminabilidad = distinguir valores/categorías; ley del <b>cierre</b> = completar figuras; alta cardinalidad = <b>todas</b> (agrupar, filtrar, facetar).</div>
+</div>
+
+<div class="card" data-t="11"><button class="done-btn">Lo domino</button>
+<h2><span class="n">T11</span>Percepción del color</h2>
+<div class="grid2">
+<div><ul>
+<li><b>Tricromacia</b>: los <b>conos</b> detectan longitudes de onda: S (~420 nm, azul), M (~530, verde), L (~560, rojo). Los bastones = poca luz.</li>
+<li><b>Proceso oponente</b> (Hering): rojo–verde, azul–amarillo, claro–oscuro. Por eso no existe el «rojo verdoso».</li>
+<li><b>Espacios de color</b>: RGB (ni intuitivo ni uniforme) · HSL/HSV (intuitivo, no uniforme) · CIE Lab (uniforme, no intuitivo) · <b>CIE Lch / HCL</b> (<b>intuitivo y uniforme</b>).</li>
+</ul></div>
+<div><ul>
+<li><b>Paletas</b>: secuencial (mono o multitono, varía luminosidad), divergente (2 secuenciales unidas en un centro), categórica (<b>solo varía el tono</b>).</li>
+<li><b>Regla del gris</b>: gris para el contexto, color para lo importante.</li>
+<li><b>Daltonismo</b>: ~8 % hombres, 0,5 % mujeres. Deuteranopia (verde) la más común → evita <b>rojo-verde</b>; usa azul-naranja, viridis, Okabe-Ito y redundancia (forma, etiqueta).</li>
+<li><b>Contraste WCAG</b>: texto ≥ <b>4,5:1</b>; elementos gráficos ≥ <b>3:1</b>.</li>
+<li>Convenciones (finanzas: verde gana, rojo pierde) y diferencias culturales (blanco = luto en Asia oriental).</li>
+</ul></div>
+</div>
+</div>
+
+<div class="card" data-t="12"><button class="done-btn">Lo domino</button>
+<h2><span class="n">T12</span>Integridad gráfica</h2>
+<ul>
+<li><b>Lie Factor</b> (Tufte) = tamaño del efecto en el gráfico / tamaño del efecto en los datos. 1 = fiel; &gt;1 exagera; &lt;1 minimiza (umbral ±0,05). Ej.: los datos suben un 20 % y la figura un 80 % → LF = 4.</li>
+<li><b>Ejes truncados</b>: <b>barras y áreas siempre desde 0</b>. En líneas se puede truncar si se indica y la variable no tiene un cero con sentido (temperatura, bolsa, pH).</li>
+<li><b>Doble eje Y</b>: las escalas son arbitrarias y fabrican cruces/correlaciones → paneles apilados con eje X común o estandarizar.</li>
+<li><b>Pequeños múltiplos</b> con escalas distintas → comparación falsa (salvo que solo importe la forma).</li>
+<li><b>Anclaje</b>: el primer valor o el valor de inicio del eje condiciona la lectura (también el año base).</li>
+<li><b>Área y escala</b>: codifica el valor en el <b>área</b>, no en el radio/altura (si no, crece al cuadrado).</li>
+<li><b>3D</b>: perspectiva, oclusión e inflación de volumen → <i>chartjunk</i>.</li>
+<li><b>Capa editorial</b>: tipo de gráfico, lineal vs. log, absoluto vs. relativo, títulos interpretativos, anotaciones, color emocional, <b>sesgo de confirmación</b>.</li>
+</ul>
+</div>
+
+<div class="card" data-t="13"><button class="done-btn">Lo domino</button>
+<h2><span class="n">T13</span>Manipulación estadística</h2>
+<div class="grid2">
+<div><b>Denominadores</b><ul>
+<li><b>Absoluto vs. relativo</b>: «el riesgo se duplica» puede ser pasar de 0,001 % a 0,002 %. Lo relativo necesita un comparador.</li>
+<li><b>Nominal vs. real</b>: compara dinero en el tiempo <b>deflactando</b> (año base).</li>
+<li><b>Normalizar por población</b>: tasas per cápita / por 100.000.</li>
+</ul>
+<b>Selección y omisión</b><ul>
+<li><b>Cherry-picking</b>: elegir el periodo o las categorías que convienen. Muestra el rango completo.</li>
+<li>Omitir <b>n</b> e <b>intervalos de confianza</b> → falsa precisión.</li>
+</ul></div>
+<div><b>Falacias de inferencia</b><ul>
+<li><b>Correlación ≠ causalidad</b>: confusor, causalidad inversa, correlación espuria.</li>
+<li><b>Paradoja de Simpson</b>: la tendencia de los subgrupos se invierte al agregar (Berkeley 1973: 44 % H vs. 35 % M en global; por departamento desaparecía, porque las mujeres pedían los departamentos más difíciles).</li>
+<li><b>Regresión a la media</b>: los extremos vuelven a la media por azar → hace falta un <b>grupo de control</b>.</li>
+<li><b>Sesgo de disponibilidad</b>: sobreestimamos lo reciente o mediático → aporta frecuencias base.</li>
+</ul></div>
+</div>
+</div>
+
+</div></div>
+</section>
+
+<!-- ================= CHULETA ================= -->
+<section id="chuleta" class="view">
+<div class="card">
+<h2>¿Qué gráfico uso? (clave para la Parte B)</h2>
+<p class="sub">Primero identifica la <b>pregunta</b> y después el <b>tipo de datos</b>. Pulsa una fila para ver la justificación lista para el examen.</p>
+<table id="cheat">
+<tr><th>Quiero mostrar…</th><th>Usa</th><th>Evita</th></tr>
+</table>
+</div>
+<div class="card">
+<h2>Plantilla de justificación (Parte B)</h2>
+<ol>
+<li><b>Pregunta</b>: «Queremos comparar X dentro de cada Y».</li>
+<li><b>Elección</b>: «Uso un gráfico de … porque codifica el valor con <i>posición/longitud en una escala común</i>, la tarea más precisa (Cleveland-McGill)».</li>
+<li><b>Disposición</b>: «Coloco juntos (adyacentes) los elementos que hay que comparar».</li>
+<li><b>Detalles</b>: eje desde 0 en barras, orden natural u orden por valor, etiquetas directas en vez de leyenda, color solo si aporta, sin 3D ni tramas.</li>
+</ol>
+</div>
+</section>
+
+<!-- ================= PRÁCTICA ================= -->
+<section id="practica" class="view">
+<div class="subtabs">
+  <button data-p="sim" class="on">🎯 Simulacro completo (A+B+C)</button>
+  <button data-p="pa">Parte A · Test</button>
+  <button data-p="pb">Parte B · Elige el gráfico</button>
+  <button data-p="pc">Parte C · Detecta el error</button>
+</div>
+
+<div id="sim" class="pv">
+  <div class="card">
+    <h2>Simulacro de examen completo</h2>
+    <p class="sub">Igual que el examen final: <b>Parte A</b> (20 preguntas tipo test, 3,4 pts), <b>Parte B</b> (2 escenarios, 3,2 pts) y <b>Parte C</b> (6 gráficos, 3,4 pts). Responde todo y pulsa «Corregir simulacro»: la Parte A se corrige sola; en B y C verás la solución modelo y te puntúas tú.</p>
+    <button class="btn" id="simNew">Nuevo simulacro</button>
+  </div>
+  <div class="score" id="simScore"></div>
+  <h3>Parte A (3,4 puntos) · Tipo test. Cada fallo resta 1/3.</h3>
+  <div id="simA"></div>
+  <h3>Parte B (3,2 puntos) · Realiza el gráfico que mejor responde a la pregunta y justifica la elección</h3>
+  <div id="simB"></div>
+  <h3>Parte C (3,4 puntos) · Indica si las visualizaciones tienen algún problema y propón cómo solucionarlo</h3>
+  <div id="simC"></div>
+  <div class="controls"><button class="btn" id="simGrade">Corregir simulacro</button></div>
+</div>
+
+<div id="pa" class="pv" style="display:none">
+  <div class="card">
+    <h2>Parte A · 20 preguntas</h2>
+    <p class="sub">Como en el examen: +0,17 por acierto, −0,057 por fallo (1/3), 0 en blanco. Máximo 3,4 puntos. Cada intento elige 20 preguntas al azar de un banco de más de 80.</p>
+    <div class="controls">
+      <select id="temaSel"><option value="0">Todos los temas (simulacro)</option></select>
+      <button class="btn" id="newTest">Nuevo test</button>
+    </div>
+  </div>
+  <div class="score" id="scoreBox"></div>
+  <div id="quiz"></div>
+  <div class="controls"><button class="btn" id="grade">Corregir</button><button class="btn sec" id="newTest2">Otro test</button></div>
+</div>
+
+<div id="pb" class="pv" style="display:none">
+  <div class="card"><h2>Parte B · Escenarios</h2><p class="sub">Piensa (o dibuja en papel) qué gráfico harías y por qué. Luego despliega la solución modelo.</p></div>
+  <div id="scen"></div>
+</div>
+
+<div id="pc" class="pv" style="display:none">
+  <div class="card"><h2>Parte C · ¿Tiene algún problema este gráfico?</h2><p class="sub">Los 6 primeros son los del examen; el resto, errores típicos del temario. Elige el problema principal y mira cómo se arregla.</p></div>
+  <div id="errs"></div>
+</div>
+</section>
+</main>
+<footer>Guía basada en los apuntes de Técnicas de Visualización (CUNEF) · Prof. Jaime Elguero Tejera</footer>
+
+<script>
+/* ---------- utilidades ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const OI=['#0072B2','#E69F00','#009E73','#CC79A7','#56B4E9','#D55E00','#F0E442'];
+
+/* ---------- pestañas ---------- */
+$$('nav.tabs button').forEach(b=>b.onclick=()=>{$$('nav.tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v));window.scrollTo(0,0)});
+$$('.subtabs button').forEach(b=>b.onclick=()=>{$$('.subtabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.pv').forEach(v=>v.style.display=v.id===b.dataset.p?'block':'none')});
+
+/* ---------- teoría: índice y progreso ---------- */
+const temas=['Introducción','Tareas perceptivas','Abstracción de datos','Cantidades','Distribuciones','Proporciones','Asociaciones','Series temporales','Geoespaciales','Percepción','Color','Integridad gráfica','Manipulación estadística'];
+let done=store.get('tv_done',[]);
+function renderSide(){
+  $('#sideLinks').innerHTML=temas.map((t,i)=>`<a href="#" data-go="${i+1}">T${i+1}. ${t}<span class="ck">${done.includes(i+1)?'✔':''}</span></a>`).join('');
+  $$('#sideLinks a').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector(`.card[data-t="${a.dataset.go}"]`).scrollIntoView({behavior:'smooth'})});
+  $('#progTxt').textContent=`Progreso: ${done.length}/13 temas`;$('#progBar').style.width=(done.length/13*100)+'%';
+  $$('.card[data-t]').forEach(c=>c.querySelector('.done-btn').classList.toggle('on',done.includes(+c.dataset.t)));
+}
+$$('.card[data-t] .done-btn').forEach(b=>b.onclick=()=>{const t=+b.closest('.card').dataset.t;done=done.includes(t)?done.filter(x=>x!==t):[...done,t];store.set('tv_done',done);renderSide()});
+renderSide();
+
+/* ---------- motor de gráficos SVG ---------- */
+function plot(o){
+  const W=o.w||440,H=o.h||250,m=Object.assign({l:48,r:14,t:26,b:34},o.m||{});
+  const iw=W-m.l-m.r, ih=H-m.t-m.b;
+  const y=v=>m.t+ih-(v-o.y[0])/(o.y[1]-o.y[0])*ih;
+  let x;
+  if(o.xcats){const bw=iw/o.xcats.length;x=i=>m.l+bw*(i+.5);x.bw=bw}else{x=v=>m.l+(v-o.x[0])/(o.x[1]-o.x[0])*iw}
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="chart" role="img">`;
+  if(o.title)s+=`<text class="t" x="${m.l+iw/2}" y="15" text-anchor="middle">${o.title}</text>`;
+  (o.yt||[]).forEach(v=>{s+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(v)}" y2="${y(v)}" stroke="#e6e6e6" ${o.dash?'stroke-dasharray="2 2"':''}/><text x="${m.l-5}" y="${y(v)+3}" text-anchor="end">${o.yf?o.yf(v):v}</text>`});
+  if(o.xcats&&!o.noxl)o.xcats.forEach((c,i)=>s+=`<text x="${x(i)}" y="${m.t+ih+14}" text-anchor="middle">${c}</text>`);
+  (o.xt||[]).forEach(v=>s+=`<text x="${x(v)}" y="${m.t+ih+14}" text-anchor="middle">${o.xf?o.xf(v):v}</text>`);
+  s+=o.body(x,y,{m,iw,ih,W,H});
+  if(o.box)s+=`<rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="none" stroke="#333"/>`;
+  else s+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${m.t+ih}" y2="${m.t+ih}" stroke="#333"/>`;
+  if(o.ylab)s+=`<text transform="translate(11 ${m.t+ih/2}) rotate(-90)" text-anchor="middle">${o.ylab}</text>`;
+  return s+'</svg>';
+}
+const bars=(vals,fill,stroke='#222',wf=.72)=>(x,y)=>vals.map((v,i)=>`<rect x="${x(i)-x.bw*wf/2}" y="${y(v)}" width="${x.bw*wf}" height="${y(0)-y(v)}" fill="${typeof fill==='function'?fill(i):fill}" stroke="${stroke}" stroke-width=".7"/>`).join('');
+const path=pts=>'M'+pts.map(p=>p.join(',')).join('L');
+function grouped(groups,series,data,title,colors=OI){ // data[serie][grupo]
+  const mx=Math.max(...data.flat())*1.1, k=series.length;
+  return plot({title,xcats:groups,y:[0,mx],yt:[0,250,500,750,1000],yf:v=>v?v+'k':'0',h:240,body:(x,y)=>{
+    let s='';groups.forEach((g,i)=>series.forEach((se,j)=>{const bw=x.bw*.8/k,xx=x(i)-x.bw*.4+j*bw;s+=`<rect x="${xx}" y="${y(data[j][i])}" width="${bw-1}" height="${y(0)-y(data[j][i])}" fill="${colors[j]}"/>`}));
+    s+=series.map((se,j)=>`<rect x="${60+j*70}" y="232" width="9" height="9" fill="${colors[j]}"/><text x="${73+j*70}" y="240">${se}</text>`).join('');
+    return s},m:{b:40}});
+}
+
+/* pie vs barras (T2) */
+(function(){
+  const v=[23,21,20,19,17],L=['A','B','C','D','E'];let a=-Math.PI/2,tot=v.reduce((p,c)=>p+c);
+  let pie='<svg viewBox="0 0 220 200" class="chart"><text class="t" x="110" y="14" text-anchor="middle">¿Qué porción es mayor?</text>';
+  v.forEach((d,i)=>{const b=a+d/tot*2*Math.PI,cx=110,cy=108,r=80;pie+=`<path d="M${cx},${cy}L${cx+r*Math.cos(a)},${cy+r*Math.sin(a)}A${r},${r} 0 0 1 ${cx+r*Math.cos(b)},${cy+r*Math.sin(b)}Z" fill="${OI[i]}" stroke="#fff"/><text x="${cx+(r+10)*Math.cos((a+b)/2)}" y="${cy+(r+10)*Math.sin((a+b)/2)+3}" text-anchor="middle">${L[i]}</text>`;a=b});
+  pie+='</svg>';
+  const bar=plot({w:220,h:200,title:'Con barras se ve al instante',xcats:L,y:[0,25],yt:[0,5,10,15,20,25],m:{l:30},body:bars(v,i=>OI[i],'none')});
+  $('#pieVsBar').innerHTML=`<div>${pie}</div><div>${bar}</div>`;
+})();
+
+/* ---------- chuleta ---------- */
+const cheat=[
+['Comparar cantidades entre categorías','Barras (horizontales si etiquetas largas) o puntos, ordenados por valor','Pie, 3D, barras sin empezar en 0','La longitud/posición en escala común es lo más preciso. Ordenar por valor facilita el ranking, salvo orden natural.'],
+['Comparar 2 variables categóricas (A × B)','Barras agrupadas: lo que quiero comparar, adyacente dentro de cada grupo','Barras apiladas (solo la base está alineada)','Agrupar por la variable «dentro de la cual» comparo; color para la otra. Si cambia la pregunta, intercambio las variables.'],
+['Evolución en el tiempo','Gráfico de líneas, etiquetas directas, sin puntos ni leyenda','Barras para series largas, doble eje Y','La línea transmite continuidad y tendencia; la etiqueta directa ahorra mirar la leyenda (memoria de trabajo).'],
+['Distribución de una variable','Histograma, densidad, ECDF','Barras con categorías inventadas','Muestran forma, centro y dispersión. Revisar ancho de intervalo/ancho de banda.'],
+['Comparar distribuciones de varios grupos','Boxplot, violín (+strip), ridgeline','Histogramas apilados','Escala común y comparación directa de mediana, dispersión y forma.'],
+['Partes de un todo (1 caso)','Pie (pocas partes, fracciones simples) o barras','Pie con muchas categorías parecidas','El pie muestra el todo; si hay que comparar partes parecidas, barras.'],
+['Proporciones en varios casos / en el tiempo','Barras apiladas al 100 %, densidad apilada','Varios pies','Las barras apiladas permiten seguir la composición en varios casos.'],
+['Proporciones anidadas / jerarquía','Treemap, mosaico, conjuntos paralelos','Pie anidado complejo','Tamaño = cantidad; color = categoría o variable extra.'],
+['Relación entre 2 numéricas','Dispersión (+color o tamaño para una 3.ª)','Líneas uniendo puntos sin orden','Cada punto es una observación; se ve la tendencia, los grupos y los atípicos.'],
+['Cambio entre dos momentos','Slope chart o barras agrupadas','Dos pies','La pendiente codifica el cambio: se ve quién sube y quién baja.'],
+['Muchas correlaciones','Correlograma','Tabla de números','El color/tamaño resume la matriz de un vistazo.'],
+['Datos por región','Coroplético (secuencial) o cartograma si importa la población','Arcoíris, escalar regiones a ojo','Las tasas se normalizan por población; los cartogramas evitan que las regiones grandes dominen.'],
+['Datos muy asimétricos','Escala logarítmica','Escala lineal que aplasta todo','La escala log separa los valores pequeños y muestra cambios proporcionales.'],
+];
+$('#cheat').innerHTML+=cheat.map((r,i)=>`<tr style="cursor:pointer" data-i="${i}"><td><b>${r[0]}</b></td><td>${r[1]}</td><td style="color:var(--ko)">${r[2]}</td></tr><tr class="j" id="j${i}" style="display:none"><td colspan="3" style="background:#fff8e8">💬 <i>${r[3]}</i></td></tr>`).join('');
+$$('#cheat tr[data-i]').forEach(tr=>tr.onclick=()=>{const j=$('#j'+tr.dataset.i);j.style.display=j.style.display==='none'?'':'none'});
+
+/* ---------- banco de preguntas Parte A ---------- */
+// [tema, pregunta, [opciones; la primera es la correcta], explicación]
+const Q=[
+[1,'¿Cuál de estas NO es una causa de los malos gráficos según el temario?',['Usar la posición en una escala común','La falta histórica de habilidades cuantitativas de los diseñadores','La creencia de que los datos estadísticos son aburridos','Crear los gráficos en piloto automático'],'La posición en escala común es precisamente lo más recomendable. Las otras tres son causas citadas en el T1.'],
+[1,'Frente a una tabla, la principal ventaja de un gráfico es…',['Revelar el mensaje de forma más natural e impactante','Mostrar más decimales','Ocupar menos memoria','Evitar cualquier distorsión'],'Un gráfico comunica patrones y mensajes de forma más eficaz; para valores exactos, mejor una tabla.'],
+[2,'¿Cuál de las siguientes tareas perceptivas tiene la mayor precisión para interpretar gráficos?',['Posición en una escala común','Volumen','Saturación','Longitud'],'Es la primera de la jerarquía de Cleveland y McGill.'],
+[2,'¿Qué tarea perceptiva es la MENOS precisa?',['Saturación del color / sombreado','Longitud','Ángulo','Posición en escalas no alineadas'],'El color (saturación, sombreado) está al final del ranking.'],
+[2,'Si el radio de un círculo se duplica, su área…',['Se multiplica por 4','Se duplica','Se multiplica por 8','No cambia'],'A = πr²: la relación es cuadrática.'],
+[2,'Si la arista de un cubo se duplica, su volumen…',['Se multiplica por 8','Se multiplica por 4','Se duplica','Se multiplica por 6'],'V = L³: relación cúbica. Por eso el volumen es muy difícil de decodificar.'],
+[2,'¿Cuál es el rediseño recomendado de un pie chart?',['Un gráfico de barras o de bastones (lollipop)','Un pie en 3D','Un gráfico de donut','Un mapa de calor'],'Se pasa de leer ángulos/áreas a leer longitudes/posiciones, que es más preciso.'],
+[2,'¿Por qué conviene sustituir unas barras apiladas por barras agrupadas?',['Porque todas las barras pasan a compartir una escala común','Porque ocupan menos espacio','Porque permiten ver el total','Porque usan menos colores'],'En las apiladas solo el primer segmento está alineado; en las agrupadas todos parten de 0.'],
+[2,'Usar barras de anchos distintos es un problema porque…',['Invita a decodificar el área en lugar de la longitud','Impide ordenarlas','Obliga a usar leyenda','Rompe la escala de color'],'El ojo compara superficies y la lectura deja de ser solo por longitud.'],
+[3,'¿Cuál es la función principal de una escala en visualización de datos?',['Mapear los datos a elementos visuales como posición, color o tamaño','Normalizar los datos a un rango predefinido','Ajustar automáticamente el rango de los ejes','Definir el estilo visual (colores y fuentes)'],'La escala es la correspondencia datos → estética.'],
+[3,'La variable «nivel de satisfacción: alto, medio, bajo» es…',['Ordinal','Nominal','Cuantitativa continua','Cuantitativa discreta'],'Son categorías con un orden inherente.'],
+[3,'La variable «especie: perro, gato, pez» es…',['Nominal','Ordinal','Cuantitativa discreta','Fecha'],'Categorías sin orden.'],
+[3,'En un mapa de anomalías de temperatura (azul = más frío, blanco = media, rojo = más calor), el color es…',['Divergente','Secuencial','Categórico','Resaltado'],'Hay un punto central (la media) y dos direcciones.'],
+[3,'Pintar todas las líneas en gris y una sola en naranja es un uso del color para…',['Resaltar','Representar valores secuenciales','Distinguir categorías','Crear una escala divergente'],'Gris para el contexto, color para lo importante.'],
+[3,'¿Cuándo es útil un eje logarítmico?',['Cuando los datos abarcan varios órdenes de magnitud o los cambios son multiplicativos','Cuando hay valores negativos','Con datos categóricos','Siempre que haya pocos datos'],'Comprime los valores altos y muestra cambios proporcionales.'],
+[3,'Un sistema de coordenadas polares (ejes curvos) es especialmente adecuado para…',['Datos cíclicos, como meses del año o dirección del viento','Comparar longitudes con precisión','Datos nominales sin orden','Distribuciones asimétricas'],'Lo circular encaja con fenómenos periódicos.'],
+[4,'Si las etiquetas de las categorías son largas en un gráfico de barras, lo recomendado es…',['Usar barras horizontales','Girar las etiquetas 90º','Reducir la fuente','Usar una leyenda'],'Las barras horizontales permiten leer las etiquetas sin girar la cabeza.'],
+[4,'Las barras deben ordenarse por longitud…',['Salvo que las categorías tengan un orden natural','Siempre','Nunca','Solo si hay más de 10'],'Meses, edades u ordinales mantienen su orden propio.'],
+[4,'¿Cuál de las siguientes opciones describe mejor un mapa de calor?',['Una representación que usa colores para codificar valores y resaltar patrones','Un gráfico de líneas conectadas','Un diagrama de nodos jerárquicos','Un mapa geográfico coloreado'],'Una cuadrícula donde el color codifica la magnitud.'],
+[4,'A diferencia de un gráfico de barras, un gráfico de puntos…',['No necesita que el eje empiece en cero','No permite ordenar los valores','Solo sirve para datos temporales','Codifica el valor con el área'],'Codifica la posición, no la longitud, así que el eje puede no empezar en 0.'],
+[4,'En unas barras agrupadas, los elementos que se quieren comparar deben…',['Estar adyacentes dentro del mismo grupo','Tener el mismo color','Estar en paneles distintos','Ir apilados'],'La comparación más fácil es entre barras vecinas.'],
+[5,'En un diagrama de densidad, ¿qué papel juegan el kernel y el ancho de banda?',['El kernel define la forma de la función de suavizado y el ancho de banda la amplitud del suavizado','El kernel selecciona el rango de datos y el ancho de banda la escala','El kernel ajusta el número de puntos y el ancho de banda la precisión','El kernel fija el rango visual y el ancho de banda la resolución'],'Ambos determinan la forma final de la curva.'],
+[5,'¿Qué diferencia correctamente un diagrama de barras de un histograma?',['Barras = datos categóricos; histograma = datos numéricos agrupados en intervalos','En el histograma las barras están unidas y nada más','Barras = continuos; histograma = discretos','El histograma usa colores'],'La diferencia esencial es el tipo de dato.'],
+[5,'¿Qué describe correctamente un boxplot?',['La distribución mediante cuartiles, mediana y posibles valores atípicos','La frecuencia de datos categóricos','Un gradiente de color de densidad','La relación entre dos variables'],'Caja = Q1–Q3, línea = mediana, bigotes y atípicos.'],
+[5,'¿Qué describe correctamente un ridgeline plot?',['Múltiples distribuciones superpuestas en el eje vertical con formas suavizadas','Una nube de puntos','Líneas paralelas en el tiempo','Barras apiladas'],'Densidades escalonadas: ideal para muchas distribuciones.'],
+[5,'La forma de un histograma depende sobre todo de…',['El ancho de los intervalos','El color de las barras','El orden de las categorías','El tamaño de la fuente'],'Intervalos demasiado anchos o estrechos cambian la imagen.'],
+[5,'¿Qué ventaja tiene un gráfico de violín frente a un boxplot?',['Muestra la forma completa de la distribución (p. ej. bimodalidad)','Es más preciso para la mediana','No necesita datos','Usa menos espacio'],'El boxplot puede ocultar varios picos.'],
+[5,'La ECDF representa…',['La proporción acumulada de observaciones menores o iguales a cada valor','La densidad suavizada','Los cuartiles','La frecuencia por intervalos'],'No depende de elegir intervalos ni ancho de banda.'],
+[5,'Un gráfico Q-Q sirve para…',['Comparar la distribución de los datos con una distribución teórica','Comparar dos categorías','Ver la evolución temporal','Mostrar proporciones'],'Si los puntos caen en la diagonal, los datos siguen esa distribución.'],
+[5,'Un diagrama de densidad de longitudes muestra valores por debajo de 0. ¿Qué pasa?',['El suavizado inventa datos sin sentido; hay que ajustar el ancho de banda o limitar el dominio','Es correcto, la densidad siempre llega a negativos','Hay un error en los datos originales necesariamente','Hay que usar una escala log'],'«Cuidado con introducir datos sin sentido» (T5).'],
+[5,'Para mostrar una distribución muy asimétrica (ej. población por municipio) conviene…',['Aplicar una transformación logarítmica','Usar un pie chart','Truncar el eje','Usar colores divergentes'],'Lo indica el T5 con la ECDF.'],
+[6,'¿Cuál es una ventaja de utilizar un pie chart?',['Permite comparar proporciones de manera sencilla dentro de un todo','Representar jerarquías','Alta precisión numérica','Comparar muchas distribuciones complejas'],'Muestra el todo y fracciones simples.'],
+[6,'En un treemap, ¿qué combinación se suele usar?',['Tamaño para cantidades relativas y color para categorías o valores adicionales','Tamaño para categorías y posición para valores','Color para niveles y opacidad para extremos','Forma para jerarquías y líneas para relaciones'],'Ej.: estados de EE. UU. → área = superficie, color = población.'],
+[6,'Las barras apiladas funcionan especialmente bien para…',['Visualizar múltiples proporciones o una serie temporal de proporciones','Comparar fracciones simples de un único todo','Mostrar distribuciones','Mostrar correlaciones'],'Ver la tabla resumen del T6.'],
+[6,'Un gráfico de mosaico se usa para…',['Proporciones anidadas de dos variables categóricas','Series temporales','Correlaciones','Mapas'],'El ancho y el alto de cada rectángulo codifican las proporciones.'],
+[6,'En un gráfico de conjuntos paralelos, la interpretación mejora si…',['Se reordenan los conjuntos para reducir cruces','Se añaden más colores','Se usa 3D','Se eliminan las etiquetas'],'Cuantos más cruces, más difícil la lectura.'],
+[6,'En una densidad apilada, un grupo con cambios drásticos…',['Puede distorsionar la lectura de los demás grupos; conviene separarlos','Mejora la lectura','No afecta','Obliga a usar un pie'],'Al separar los grupos se elimina ese efecto.'],
+[7,'¿Qué describe correctamente un bubble chart?',['Un gráfico de dispersión con burbujas de distinto tamaño para una tercera variable','Círculos anidados jerárquicos','Círculos en un eje horizontal','Líneas temporales'],'Tercera variable = tamaño (área).'],
+[7,'¿Qué describe correctamente un slope graph?',['Conecta puntos en dos momentos con líneas inclinadas para mostrar cambios','La evolución suave de una variable','Datos jerárquicos que divergen','Intervalos numéricos con líneas verticales'],'La pendiente codifica el cambio.'],
+[7,'Un correlograma representa…',['Una matriz de coeficientes de correlación codificados con color (y tamaño)','Una serie temporal','Una distribución','Un mapa'],'Útil cuando hay muchas variables.'],
+[7,'El análisis de componentes principales (ACP) se usa en visualización para…',['Reducir muchas variables a pocas componentes que se puedan dibujar','Suavizar series temporales','Elegir paletas de color','Proyectar mapas'],'Reducción de dimensionalidad.'],
+[7,'En un scatter de datos emparejados (1970 vs. 2010), la diagonal x = y indica…',['Que el valor no ha cambiado entre ambos años','La media','La tendencia lineal','El error'],'Por encima: aumentó; por debajo: disminuyó.'],
+[8,'¿Qué describe correctamente la media móvil?',['Suaviza series temporales calculando promedios sobre subconjuntos de datos','Elimina los atípicos','Predice valores futuros','Clasifica valores en intervalos'],'Promedio de una ventana que se desplaza.'],
+[8,'Rellenar el área bajo una línea temporal es correcto…',['Solo si el eje empieza en cero','Siempre','Nunca','Solo con escala log'],'El área codifica magnitud desde 0.'],
+[8,'Quitar los puntos de un gráfico de líneas sirve para…',['Dar más importancia a la tendencia que a los eventos individuales','Ahorrar tinta solamente','Ocultar datos','Mejorar la precisión'],'Lo recomienda el T8.'],
+[8,'Con varias series temporales, en lugar de una leyenda conviene…',['Etiquetar directamente cada línea','Usar más colores','Usar 3D','Usar doble eje'],'Ahorra movimientos oculares y carga en la memoria de trabajo.'],
+[8,'Una serie con crecimiento exponencial se ve como una recta si…',['Se usa una escala logarítmica en el eje Y','Se usa media móvil','Se trunca el eje','Se usan barras'],'log(A·e^{mx}) = log A + mx.'],
+[8,'En un diagrama de dispersión conectado conviene…',['Usar color, etiquetas o flechas para indicar el sentido del tiempo','Eliminar los ejes','Usar barras','Ordenar por valor'],'Si no, no se sabe dónde empieza la serie.'],
+[8,'La descomposición de una serie temporal la separa en…',['Tendencia, estacionalidad y residuo','Media, mediana y moda','Área, volumen y longitud','Tono, saturación y luminosidad'],'Ejemplo: la curva de Keeling.'],
+[8,'LOESS es…',['Un método de suavizado por regresión local','Una proyección cartográfica','Una paleta de color','Un tipo de histograma'],'Ajusta regresiones ponderadas en ventanas locales.'],
+[9,'¿Qué describe una desventaja de la proyección de Mercator?',['Distorsiona las áreas cercanas a los polos','Forma inexacta en todas las latitudes','No sirve para navegar','Elimina el tamaño relativo'],'Conserva ángulos (sirve para navegar) pero no áreas.'],
+[9,'¿Cuándo es más adecuado un cartograma que un mapa tradicional?',['Para representar la población ajustando el tamaño de cada región','Para mostrar rutas con distancias exactas','Para temperaturas con colores','Para fronteras precisas'],'El cartograma deforma las regiones según la variable.'],
+[9,'¿Qué proyección conserva las áreas?',['Homolosina de Goode','Mercator','Ortogonal','Ninguna puede'],'Mercator conserva ángulos; Goode, áreas.'],
+[9,'El principal problema de un mapa coroplético es que…',['Las regiones grandes poco pobladas dominan visualmente','No puede usar color','Solo sirve para países','No admite leyenda'],'Por eso existen cartogramas y mapas de mosaico.'],
+[9,'Un mapa de mosaico (cartograma tipo heatmap) consiste en…',['Representar cada región con una celda del mismo tamaño','Superponer capas de satélite','Usar la proyección de Mercator','Unir regiones con líneas'],'Evita que el tamaño geográfico distorsione.'],
+[10,'¿Qué describe correctamente la discriminabilidad de un canal visual?',['La capacidad de distinguir entre diferentes valores o categorías','Mostrar datos continuos sin pérdida','Adaptarse a cualquier tipo de dato','Mejorar la estética'],'Cuántos niveles distintos se pueden percibir.'],
+[10,'¿Qué estrategia es adecuada para valores categóricos con alta cardinalidad?',['Todas las anteriores (agrupar, filtrar, facetar)','Solo agrupar','Solo filtrar','Solo facetar'],'Las tres son válidas, cada una con sus inconvenientes.'],
+[10,'¿Qué ley de la Gestalt explica que completemos figuras incompletas?',['Ley del cierre','Ley de la proximidad','Ley de la semejanza','Ley de la continuidad'],'El cerebro «cierra» la figura.'],
+[10,'Percibir como grupo los elementos que están cerca entre sí es la ley de…',['Proximidad','Cierre','Semejanza','Figura-fondo'],'Útil para agrupar barras relacionadas.'],
+[10,'Los atributos preatentivos se caracterizan por…',['Detectarse en paralelo y en menos de 250 ms, antes de la atención consciente','Requerir búsqueda secuencial','Depender del número de distractores','Procesarse en la memoria a largo plazo'],'Producen el efecto pop-out.'],
+[10,'¿Qué par de canales es integral (se fusionan en una sola percepción)?',['Ancho y alto','Posición y color','Forma y color','Posición y forma'],'Para dos variables distintas, usa canales separables.'],
+[10,'Según la ley de potencia de Stevens, codificar magnitudes con el área…',['Hace que se interpreten mal de forma sistemática','Es tan preciso como la posición','Es lo más recomendable','No afecta a la percepción'],'P = k·Eⁿ, con n < 1 para el área: se subestima.'],
+[10,'¿Cuántas categorías de tono se pueden distinguir bien aproximadamente?',['Entre 6 y 12','Entre 2 y 3','Unas 50','Ilimitadas'],'La posición es el único canal prácticamente ilimitado.'],
+[10,'¿Por qué hay que evitar tramas y texturas en los gráficos?',['Provocan el efecto Moiré, un patrón ilusorio de interferencia','Gastan tinta','No se imprimen','Son difíciles de programar'],'También conviene usar cuadrículas suaves.'],
+[10,'La memoria de trabajo visual retiene unos 1–3 objetos. Implicación de diseño:',['Anotar directamente sobre el gráfico en lugar de usar leyendas lejanas','Usar más colores','Poner la leyenda abajo','Añadir más series'],'Todo lo que obliga a retener y comparar es costoso.'],
+[10,'La fóvea es…',['La pequeña zona de la retina con mayor densidad de conos y máxima agudeza','El punto ciego','Un tipo de bastón','La zona de visión periférica'],'Cubre solo 1–2º del campo visual.'],
+[11,'¿Cuál es la función principal de los conos?',['Detectar distintas longitudes de onda, permitiendo percibir colores','Percibir brillo y sombras','Ver con poca luz','Detectar movimientos rápidos'],'La visión con poca luz es cosa de los bastones.'],
+[11,'¿Qué espacio de color combina una representación intuitiva y una percepción uniforme?',['CIE Lch / HCL','RGB','HSV / HSL','CIE Lab'],'Lab es uniforme pero no intuitivo; HCL es Lab en coordenadas polares.'],
+[11,'CIE Lab se caracteriza por ser…',['Uniforme, pero poco intuitivo','Intuitivo, pero no uniforme','Ni intuitivo ni uniforme','Intuitivo y uniforme'],''],
+[11,'Una paleta categórica debe variar…',['Solo el tono','Solo la luminosidad','Tono y luminosidad a la vez','La saturación de un único color'],'No debe sugerir orden.'],
+[11,'¿Qué tipo de daltonismo es el más común?',['Deuteranopia (cono M, verde)','Tritanopia','Acromatopsia','Protanopia del cono S'],'Confusión rojo-verde.'],
+[11,'Una buena estrategia para el daltonismo es…',['Combinar azul-naranja y añadir redundancia (forma, etiqueta)','Usar rojo y verde','Usar solo arcoíris','Quitar las etiquetas'],'También paletas como viridis u Okabe-Ito.'],
+[11,'La proporción de contraste WCAG mínima para texto es…',['4,5:1','3:1','2:1','7:1 siempre'],'3:1 es para elementos gráficos (barras, líneas).'],
+[11,'La teoría del proceso oponente agrupa el color en los canales…',['Rojo-verde, azul-amarillo y claro-oscuro','Rojo, verde y azul','Tono, saturación y luminosidad','Cian, magenta y amarillo'],'Explica que no percibamos un «rojo verdoso».'],
+[11,'Una paleta divergente se construye…',['Uniendo dos escalas secuenciales de distinto tono con el mismo gradiente de luminosidad','Variando solo el tono','Con un único color','Con colores al azar'],''],
+[12,'El Lie Factor es…',['El tamaño del efecto en el gráfico dividido entre el tamaño del efecto en los datos','La diferencia entre media y mediana','El porcentaje de tinta decorativa','La correlación entre dos ejes'],'1 = representación fiel.'],
+[12,'Los datos aumentan un 20 % y la figura que los representa crece un 80 %. El Lie Factor es…',['4','1,6','0,25','60'],'80/20 = 4: exagera el efecto.'],
+[12,'¿En cuál de estos casos es legítimo NO empezar el eje en cero?',['Un gráfico de líneas de la cotización de una acción, indicándolo','Un gráfico de barras de ventas','Un gráfico de áreas de población','Un pie chart'],'Barras y áreas siempre desde 0.'],
+[12,'El principal problema de un gráfico con doble eje Y es que…',['La elección de las escalas es arbitraria y puede fabricar correlaciones o cruces','No admite colores','Ocupa mucho espacio','No funciona con fechas'],'Alternativa: paneles apilados con eje X común.'],
+[12,'Usar escalas distintas en pequeños múltiplos es aceptable cuando…',['Solo interesa la forma del patrón (estacionalidad, tendencia), no las magnitudes','Siempre','Nunca, bajo ninguna circunstancia','Cuando hay más de 4 paneles'],''],
+[12,'¿Qué distorsiones introduce el 3D decorativo?',['Perspectiva, oclusión e inflación del volumen','Ninguna','Solo cambia el color','Mejora la precisión'],'Tufte lo considera chartjunk.'],
+[12,'Si en un gráfico de burbujas el valor se asigna al radio en lugar de al área…',['Las diferencias se exageran de forma cuadrática','Se representa fielmente','Las diferencias se minimizan','No cambia nada'],'El valor debe asignarse al área.'],
+[12,'La tendencia a dar un peso desproporcionado al primer valor o referencia visual es el sesgo de…',['Anclaje','Disponibilidad','Confirmación','Supervivencia'],'Ej.: un eje que empieza en un valor alto.'],
+[12,'Prestar más atención a lo que confirma lo que ya creemos es el sesgo de…',['Confirmación','Anclaje','Disponibilidad','Regresión a la media'],''],
+[13,'«El riesgo se duplica» cuando pasa del 0,001 % al 0,002 % es un ejemplo de…',['Usar magnitudes relativas para exagerar diferencias absolutas irrelevantes','Normalización por población','Paradoja de Simpson','Regresión a la media'],'Lo relativo necesita contexto absoluto y un comparador.'],
+[13,'Para comparar salarios de 1990 y 2024 de forma honesta hay que…',['Usar valores reales (deflactados) indicando el año base','Usar valores nominales','Usar escala log','Usar un pie'],'Si no, la inflación crea una falsa tendencia al alza.'],
+[13,'Comparar el número total de delitos entre provincias de distinto tamaño es engañoso si no se…',['Normaliza por población (tasa por 100.000 hab.)','Usa un mapa','Ordena alfabéticamente','Usa color'],''],
+[13,'Elegir un periodo que empieza en un mínimo y acaba en un máximo para mostrar crecimiento es…',['Cherry-picking','Regresión a la media','Normalización','Anclaje cromático'],'La distorsión está en lo que se omite.'],
+[13,'En Berkeley (1973) los datos agregados sugerían discriminación contra las mujeres, pero desaparecía por departamento. Es un ejemplo de…',['Paradoja de Simpson','Correlación espuria','Sesgo de disponibilidad','Cherry-picking'],'La variable oculta era el departamento solicitado.'],
+[13,'Un programa aplicado a los alumnos con peores notas parece funcionar porque mejoran. La explicación alternativa es…',['Regresión a la media; hace falta un grupo de control','Paradoja de Simpson','Lie Factor','Anclaje'],'Los extremos tienden a volver a la media por azar.'],
+[13,'Una tercera variable no representada que causa las dos variables visibles se llama…',['Variable de confusión (confusor)','Variable ordinal','Residuo','Kernel'],'Correlación ≠ causalidad.'],
+[13,'Sobreestimar el riesgo de sucesos muy mediáticos es el sesgo de…',['Disponibilidad','Confirmación','Anclaje','Simpson'],'Solución: aportar frecuencias base.'],
+[13,'Mostrar solo el valor medio sin tamaño muestral ni intervalos de confianza…',['Transmite una precisión que los datos no justifican','Es lo recomendado','Mejora la lectura','Evita el cherry-picking'],'Hay que indicar n y la incertidumbre.'],
+];
+temas.forEach((t,i)=>$('#temaSel').innerHTML+=`<option value="${i+1}">T${i+1}. ${t}</option>`);
+let cur=[];
+function newTest(){
+  const t=+$('#temaSel').value;
+  const pool=t?Q.filter(q=>q[0]===t):Q;
+  cur=shuffle(pool).slice(0,20).map(q=>({q,ops:shuffle(q[2].map((o,i)=>({o,ok:i===0})))}));
+  $('#quiz').innerHTML=cur.map((it,n)=>`<div class="q" id="q${n}"><div class="hd">A${n+1}. ${it.q[1]} <span class="tm">· T${it.q[0]}</span></div>
+  ${it.ops.map((op,k)=>`<label><input type="radio" name="r${n}" value="${k}">${'abcd'[k]}. ${op.o}</label>`).join('')}
+  <div class="ex">✔ <b>${it.ops.find(o=>o.ok).o}</b>${it.q[3]?'. '+it.q[3]:''}</div></div>`).join('');
+  $('#scoreBox').style.display='none';
+}
+function grade(){
+  let ok=0,ko=0,bl=0;const pts=3.4/cur.length;
+  cur.forEach((it,n)=>{const el=$('#q'+n),sel=el.querySelector('input:checked');el.classList.add('graded');
+    el.querySelectorAll('label').forEach((l,k)=>{l.classList.remove('right','wrong');if(it.ops[k].ok)l.classList.add('right')});
+    if(!sel)bl++;else if(it.ops[+sel.value].ok)ok++;else{ko++;sel.parentElement.classList.add('wrong')}});
+  const s=Math.max(0,ok*pts-ko*pts/3);
+  $('#scoreBox').innerHTML=`Nota Parte A: <b>${s.toFixed(2)} / 3,4</b> &nbsp;(${(s/3.4*10).toFixed(1)} sobre 10) · ✔ ${ok} &nbsp;✘ ${ko} &nbsp;— ${bl} en blanco`;
+  $('#scoreBox').style.display='block';window.scrollTo({top:$('#scoreBox').offsetTop-10,behavior:'smooth'});
+}
+$('#newTest').onclick=newTest;$('#newTest2').onclick=()=>{newTest();window.scrollTo(0,0)};$('#grade').onclick=grade;$('#temaSel').onchange=newTest;
+newTest();
+
+/* ---------- Parte B: escenarios ---------- */
+const mk=['M1','M2','M3','M4'],cats=['A','B','C'];
+const sales=[[100,500,700,1000],[300,400,800,1100],[200,600,1000,900]];
+const scen=[
+{t:'B1 (a) · Examen',d:`Una empresa vende 3 categorías (A, B, C) en 4 mercados. Ventas en miles de €:<table style="max-width:420px;margin:8px 0"><tr><th></th><th>M1</th><th>M2</th><th>M3</th><th>M4</th></tr><tr><td>A</td><td>100</td><td>500</td><td>700</td><td>1.000</td></tr><tr><td>B</td><td>300</td><td>400</td><td>800</td><td>1.100</td></tr><tr><td>C</td><td>200</td><td>600</td><td>1.000</td><td>900</td></tr></table><b>¿Qué gráfico permite saber cuál es el producto más vendido en cada mercado?</b>`,
+ s:()=>grouped(mk,cats,sales,'Ventas por mercado y categoría (miles €)')+`<p><b>Barras agrupadas por mercado</b> (mercado en el eje X, categoría con color). Las 3 barras de cada mercado están <b>adyacentes</b> y comparten una <b>escala común desde 0</b> → comparamos longitudes/posiciones, la tarea más precisa de Cleveland-McGill. De un vistazo: M1 → B, M2 → C, M3 → C, M4 → B. Nada de apilar (solo alinearía la primera barra) ni pies (ángulos).</p>`},
+{t:'B1 (b) · Examen',d:'Con los mismos datos: <b>si quisiera saber cuál es el mejor mercado para cada producto, ¿podría obtenerlo del gráfico anterior? ¿Es el más eficiente?</b>',
+ s:()=>`<p><b>Sí se puede</b>, pero no es eficiente: las barras de un mismo producto están separadas en grupos distintos y hay que comparar elementos no adyacentes y recordar el color (memoria de trabajo). Lo eficiente es <b>intercambiar las variables</b>: agrupar por categoría y colorear por mercado (o un panel por categoría).</p>`+grouped(cats,mk,[0,1,2,3].map(j=>[0,1,2].map(i=>sales[i][j])),'Intercambiando variables: agrupado por categoría')},
+{t:'B2 · Examen',d:`Ventas mensuales de enero a junio:<table style="max-width:460px;margin:8px 0"><tr><th></th><th>Ene</th><th>Feb</th><th>Mar</th><th>Abr</th><th>May</th><th>Jun</th></tr><tr><td>A</td><td>500</td><td>800</td><td>1.200</td><td>1.000</td><td>950</td><td>1.300</td></tr><tr><td>B</td><td>400</td><td>450</td><td>500</td><td>700</td><td>650</td><td>800</td></tr></table><b>Visualiza la evolución de cada producto. Simplifica lo máximo posible.</b>`,
+ s:()=>{const A=[500,800,1200,1000,950,1300],B=[400,450,500,700,650,800],ms=['Ene','Feb','Mar','Abr','May','Jun'];
+  return plot({title:'Ventas mensuales (€)',xcats:ms,y:[0,1400],yt:[0,500,1000],m:{r:70},body:(x,y)=>[[A,OI[0],'Producto A'],[B,OI[1],'Producto B']].map(([d,c,l])=>`<path d="${path(d.map((v,i)=>[x(i),y(v)]))}" fill="none" stroke="${c}" stroke-width="2.5"/><text x="${x(5)+6}" y="${y(d[5])+4}" fill="${c}" style="fill:${c};font-weight:bold">${l}</text>`).join('')})+
+  `<p><b>Gráfico de líneas</b>: es una serie temporal y la línea transmite continuidad y tendencia. Simplificaciones: <b>sin puntos</b> (prima la tendencia), <b>etiquetas directas</b> al final de cada línea en vez de leyenda, cuadrícula suave, 2 colores bien distinguibles (aptos para daltónicos), sin 3D ni tramas. Barras agrupadas también serían posibles, pero con más tinta y peor lectura de la evolución.</p>`}},
+{t:'Extra 1',d:'Tienes el salario de 600 empleados repartidos en 5 departamentos. <b>¿Cómo comparas la distribución salarial entre departamentos?</b>',
+ s:()=>`<p><b>Boxplots o violines</b> (con los puntos en strip chart si no son demasiados), uno por departamento sobre una <b>escala común</b>. El boxplot da mediana, IQR y atípicos; el violín además muestra la forma (si hay dos picos). Alternativa con muchos grupos: ridgeline. Evitar: 5 histogramas apilados o un pie de medias.</p>`},
+{t:'Extra 2',d:'Emisiones de CO₂ per cápita de 8 países en 2010 y 2020. <b>¿Quién ha subido y quién ha bajado?</b>',
+ s:()=>{const a=[9,7,6,5.5,4,3,2,1.5],b=[7,7.5,4,6,3,3.5,2.5,1];return plot({title:'Emisiones per cápita (t)',xcats:['2010','2020'],y:[0,10],yt:[0,5,10],w:300,body:(x,y)=>a.map((v,i)=>`<path d="${path([[x(0),y(v)],[x(1),y(b[i])]])}" stroke="${b[i]>v?OI[5]:'#999'}" stroke-width="2" fill="none"/><circle cx="${x(0)}" cy="${y(v)}" r="3"/><circle cx="${x(1)}" cy="${y(b[i])}" r="3"/>`).join('')})+`<p><b>Slope chart</b>: cada país es una línea entre dos momentos; la pendiente es el cambio. Color para <b>resaltar</b> los que suben (naranja) y gris para el resto. Alternativa: scatter 2010 vs. 2020 con diagonal x = y.</p>`}},
+{t:'Extra 3',d:'Número de casos de una enfermedad por provincia española. <b>¿Cómo lo mapeas?</b>',
+ s:()=>`<p>Primero <b>normalizar por población</b> (casos por 100.000 hab.); si no, solo verás dónde vive más gente. Después, <b>mapa coroplético con paleta secuencial</b> (una sola gama, de claro a oscuro) y rangos/intervalos en la leyenda. Si las provincias grandes y poco pobladas dominan la imagen, un <b>cartograma o mapa de mosaico</b>. Si importa la precisión, un gráfico de puntos ordenado.</p>`},
+{t:'Extra 4',d:'Relación entre gasto en publicidad e ingresos de 80 tiendas, que pertenecen a 3 regiones. <b>¿Qué gráfico?</b>',
+ s:()=>`<p><b>Diagrama de dispersión</b> (publicidad en X, ingresos en Y) con la región codificada en <b>color</b> (paleta categórica, canal separable de la posición) o en forma. Se puede añadir una línea de tendencia. Recordar en el texto que <b>correlación ≠ causalidad</b>.</p>`},
+];
+$('#scen').innerHTML=scen.map((s,i)=>`<div class="card"><h2>${s.t}</h2><div>${s.d}</div><button class="btn sec" style="margin-top:12px" onclick="this.nextElementSibling.classList.toggle('on')">Ver solución modelo</button><div class="reveal">${s.s()}</div></div>`).join('');
+
+/* ---------- Parte C: detecta el error ---------- */
+const H=(o)=>plot(Object.assign({dash:1},o));
+const errs=[
+{t:'C1 · Examen',svg:()=>{const L=['Audi','BMW','Citroen','Ford','Honda','Hyundai','Kia','Mazda','Mercedes','Mini'],v=[5.9,6.3,4.8,5.9,4.4,4.6,4.5,4.4,6.2,5.3];return H({title:'Consumo de combustible',xcats:L,y:[4.3,6.4],yt:[4.5,5,5.5,6],box:1,w:460,body:(x,y)=>`<path d="${path(v.map((d,i)=>[x(i),y(d)]))}" fill="none" stroke="#111" stroke-width="1.3"/>`+v.map((d,i)=>`<circle cx="${x(i)}" cy="${y(d)}" r="2.5"/>`).join('')})},
+ o:['Une con una línea categorías nominales que no tienen orden ni continuidad','El eje Y no empieza en 0','Falta una leyenda','Debería ser un pie chart'],
+ s:'Las marcas son una variable <b>nominal</b>: la línea sugiere una evolución que no existe. Solución: <b>gráfico de puntos o barras horizontales ordenado por consumo</b> (las barras, empezando en 0).'},
+{t:'C2 · Examen',svg:()=>{const v=[6,8,11.5,14.5,19,22.5,25.5,24.5,20.5,15.5,9.5,6.5];return H({title:'Temperaturas medias mensuales',xcats:['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],y:[0,27],yt:[0,5,10,15,20,25],body:bars(v,'url(#h1)')})},
+ o:['Barras con trama para una serie temporal de una variable sin cero significativo','Los meses deberían ordenarse de mayor a menor temperatura','Faltan colores llamativos','El eje Y debería empezar en 5'],
+ s:'Es una <b>serie temporal</b> y la temperatura no tiene un cero natural (la longitud de la barra no significa nada: 0 °C no es «ausencia»). Además la <b>trama</b> genera efecto Moiré. Solución: <b>gráfico de líneas</b> sin tramas, con el orden de los meses.'},
+{t:'C3 · Examen',svg:()=>{const ms=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],a=ms.map((_,i)=>200+i*40),b=ms.map((_,i)=>400+i*75),c=ms.map((_,i)=>700+i*148);
+  return H({title:'Ingresos por sector',xcats:ms,y:[250,2350],yt:[250,500,750,1000,1250,1500,1750,2000,2250],m:{l:40},body:(x,y)=>{const top=d=>d.map((v,i)=>[x(i),y(Math.max(v,250))]);const area=(lo,hi,f)=>`<path d="${path([...top(hi),...top(lo).reverse()])}Z" fill="${f}" stroke="#222" stroke-width=".7"/>`;const z=ms.map(()=>250);return area(b,c,'url(#h3)')+area(a,b,'url(#h2)')+area(z,a,'url(#h1)')}})},
+ o:['Áreas apiladas con el eje Y truncado (empieza en 250) y tramas','Debería usar un pie por mes','Hay demasiados meses','Faltan puntos en las líneas'],
+ s:'Un gráfico de <b>áreas debe empezar en 0</b>: al truncarlo, el sector de abajo queda recortado y las proporciones mienten. Las <b>tramas</b> causan Moiré y no hay leyenda. Además, en áreas apiladas solo la capa inferior está alineada. Solución: eje desde 0 y colores planos con etiqueta directa, o mejor <b>líneas separadas</b> (o paneles) para comparar cada sector.'},
+{t:'C4 · Examen',svg:()=>{const L=['20-30','30-40','0-10','10-20','40-50','50-60','60-70'],v=[11,10,9,8,5,4,3];return H({title:'Número de pasajeros por grupo de edad',xcats:L,y:[0,12],yt:[],body:(x,y)=>bars(v,'url(#h1)')(x,y)+v.map((d,i)=>`<text x="${x(i)}" y="${y(d)-4}" text-anchor="middle">${d}</text>`).join('')})},
+ o:['Ordena por valor categorías que tienen un orden natural (grupos de edad)','Las barras deberían ser verticales','Sobran las etiquetas de valor','Debería ser un gráfico de densidad'],
+ s:'Los grupos de edad son <b>ordinales</b>: hay que respetar su orden natural (0-10, 10-20, …, 60-70); así se ve la forma de la distribución. Quitar la <b>trama</b> (Moiré).'},
+{t:'C5 · Examen',svg:()=>{const xs=[];for(let v=-28;v<=110;v+=2)xs.push(v);const f=v=>.0145*Math.exp(-((v-20)**2)/(2*26**2))*(v<20?1:1)+.004*Math.exp(-((v-75)**2)/(2*12**2));
+  return plot({title:'Distribución de longitudes de tornillos',x:[-35,115],y:[0,.016],yt:[0,.004,.008,.012],xt:[-20,0,20,40,60,80,100],ylab:'Density',box:1,body:(x,y)=>`<path d="${path(xs.map(v=>[x(v),y(f(v))]))}" fill="none" stroke="#111" stroke-width="1.3"/>`})},
+ o:['La densidad asigna probabilidad a longitudes negativas, que son imposibles','El eje Y debería estar en porcentaje','Debería ser un pie chart','Falta color'],
+ s:'El suavizado (kernel/ancho de banda) <b>inventa datos sin sentido</b>: no existen tornillos de −20 mm. Solución: reducir el <b>ancho de banda</b>, limitar el dominio a valores ≥ 0 o usar un <b>histograma</b>.'},
+{t:'C6 · Examen',svg:()=>{const pts=[];for(let i=0;i<254;i++)pts.push(i<5?[4.1e6,2.4e6,1.85e6,1.75e6,1.05e6][i]:9e5*Math.pow(i/5,-1.4));
+  return H({title:'Población de Texas por condado, de mayor a menor',x:[-5,260],y:[0,4.3e6],yt:[0,1e6,2e6,3e6,4e6],yf:v=>v.toLocaleString('en'),m:{l:58},body:(x,y)=>pts.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="1.6"/>`).join('')+['Harris','Dallas','Tarrant','Bexar','Travis'].map((n,i)=>`<text x="${x(i)+10}" y="${y(pts[i])+3}">${n}</text>`).join('')})},
+ o:['Distribución muy asimétrica en escala lineal: casi todos los condados quedan aplastados en cero','Debería ordenarse alfabéticamente','Faltan colores','Sobran las etiquetas'],
+ s:'Con unos pocos condados enormes y cientos pequeños, la escala lineal aplasta casi todos los datos. Solución: <b>escala logarítmica</b> en el eje Y (o una ECDF en escala log, como en el T5).'},
+{t:'C7',svg:()=>H({title:'Ventas por tienda (millones €)',xcats:['Norte','Sur','Este','Oeste'],y:[96,101],yt:[96,97,98,99,100,101],body:bars([100.2,97.1,98.4,99.6],OI[0],'none')}),
+ o:['Gráfico de barras con el eje truncado: exagera diferencias pequeñas','Las barras deberían ser horizontales obligatoriamente','Falta una leyenda','Debería usar 3D'],
+ s:'En barras la longitud es el canal: <b>el eje debe empezar en 0</b>. Aquí el Sur parece 4 veces menor que el Norte y solo es un 3 % menor (Lie Factor enorme). Si interesan las diferencias, un <b>gráfico de puntos</b>.'},
+{t:'C8',svg:()=>{const a=[10,11,12,12.5,13,14,15],b=[200,210,205,230,240,236,260];return plot({title:'Ventas de helados (izq.) y ahogamientos (dcha.)',xcats:['2018','2019','2020','2021','2022','2023','2024'],y:[9,16],yt:[10,12,14,16],m:{r:40},body:(x,y)=>{const y2=v=>y(9+(v-190)/(270-190)*7);return `<path d="${path(a.map((v,i)=>[x(i),y(v)]))}" stroke="${OI[0]}" stroke-width="2.5" fill="none"/><path d="${path(b.map((v,i)=>[x(i),y2(v)]))}" stroke="${OI[5]}" stroke-width="2.5" fill="none"/>`+[200,230,260].map(v=>`<text x="${410}" y="${y2(v)+3}" style="fill:${OI[5]}">${v}</text>`).join('')}})},
+ o:['Doble eje Y con escalas arbitrarias que sugiere una relación (y encima causal)','Debería ser un pie','Las líneas deberían tener puntos','El eje X debería ser logarítmico'],
+ s:'Con <b>doble eje</b> el diseñador puede hacer que las series se crucen o vayan juntas a voluntad. Y aunque correlacionen, hay un <b>confusor</b> (el calor). Solución: dos paneles apilados con eje X compartido y un título que no sugiera causalidad.'},
+{t:'C9',svg:()=>{const v=[14,13,12,12,11,10,10,9,9],L='ABCDEFGHI';let a=-Math.PI/2,t=100,s='<svg viewBox="0 0 300 230" class="chart"><text class="t" x="150" y="15" text-anchor="middle">Cuota de mercado de 9 marcas</text>';const col=['#e41a1c','#377eb8','#4daf4a','#984ea3','#ff7f00','#ffff33','#a65628','#f781bf','#999'];v.forEach((d,i)=>{const b=a+d/t*2*Math.PI;s+=`<path d="M150,122L${150+90*Math.cos(a)},${122+90*Math.sin(a)}A90,90 0 0 1 ${150+90*Math.cos(b)},${122+90*Math.sin(b)}Z" fill="${col[i]}" stroke="#fff"/>`;a=b});return s+'</svg>'},
+ o:['Pie con muchas categorías de valores parecidos: imposible compararlas (ángulos y colores)','Debería ser en 3D','Faltan más colores','El pie debería empezar a las 3 en punto'],
+ s:'El ángulo es poco preciso y con 9 partes casi iguales (más 9 colores, rojo y verde incluidos) no se distingue nada. Solución: <b>barras horizontales ordenadas</b> con etiquetas directas y un solo color.'},
+{t:'C10',svg:()=>H({title:'Ventas por producto',xcats:['P1','P2','P3','P4','P5','P6'],y:[0,60],yt:[0,20,40,60],body:bars([52,44,38,30,22,15],i=>['#ff0000','#ff9900','#ffff00','#00cc00','#0066ff','#9900cc'][i],'none')}),
+ o:['Usa colores arcoíris que no codifican nada y distraen','Las barras están ordenadas','El eje empieza en 0','Faltan tramas'],
+ s:'El color no aporta información (la categoría ya está en el eje) y compite por la atención. Solución: <b>un único color</b>, o gris + un color para <b>resaltar</b> el producto clave.'},
+{t:'C11',svg:()=>'<svg viewBox="0 0 320 170" class="chart"><text class="t" x="160" y="15" text-anchor="middle">Usuarios: 2023 vs. 2024 (el doble)</text><circle cx="80" cy="100" r="30" fill="'+OI[4]+'"/><circle cx="215" cy="100" r="60" fill="'+OI[0]+'"/><text x="80" y="160" text-anchor="middle">1 M</text><text x="215" y="168" text-anchor="middle">2 M</text></svg>',
+ o:['El valor se asigna al radio: el círculo grande tiene 4 veces el área por solo el doble de valor','Los círculos deberían ser cuadrados','Faltan ejes','Debería usar colores divergentes'],
+ s:'Si el radio se duplica el área se multiplica por 4 → <b>Lie Factor ≈ 3</b> ((4−1)/(2−1)). Solución: asignar el valor al <b>área</b> (radio × √2) o, mejor, usar <b>barras</b>.'},
+{t:'C12',svg:()=>{const a=[3,4,4.5,5,6,6.5],b=[2.5,3,4,5.5,5.8,7];return H({title:'Beneficio por región',xcats:['2019','2020','2021','2022','2023','2024'],y:[0,8],yt:[0,2,4,6,8],m:{r:60},body:(x,y)=>[[a,'#d62728','Región 1'],[b,'#2ca02c','Región 2']].map(([d,c,l])=>`<path d="${path(d.map((v,i)=>[x(i),y(v)]))}" stroke="${c}" stroke-width="2.5" fill="none"/><text x="${x(5)+6}" y="${y(d[5])+4}" style="fill:${c}">${l}</text>`).join('')})},
+ o:['Distingue las series solo con rojo y verde, indistinguibles para muchas personas daltónicas','El eje Y no empieza en 0','Las líneas deberían ser barras','Sobran las etiquetas'],
+ s:'La deuteranopia/protanopia (≈ 8 % de los hombres) confunde rojo y verde. Además, en este caso el rojo/verde sugiere malo/bueno. Solución: <b>azul-naranja</b> (Okabe-Ito, viridis) y redundancia con etiquetas directas o tipos de línea.'},
+];
+$('#errs').innerHTML=errs.map((e,i)=>{const ops=shuffle(e.o.map((o,k)=>({o,ok:k===0})));return `<div class="card q" id="e${i}"><h2>${e.t}</h2><div class="grid2"><div>${e.svg()}</div><div><b>¿Cuál es el problema principal?</b>${ops.map(op=>`<label data-ok="${op.ok}"><input type="radio" name="e${i}">${op.o}</label>`).join('')}
+<button class="btn sec" style="margin-top:8px" onclick="showErr(${i})">Ver solución</button></div></div><div class="reveal">💡 ${e.s}</div></div>`}).join('');
+/* ---------- Simulacro completo ---------- */
+let simA=[],simGraded=false;
+const selPts=(max,steps)=>`<select class="selfpts" data-max="${max}"><option value="0">0</option>${steps.map(f=>`<option value="${(max*f).toFixed(2)}">${(max*f).toFixed(2)}${f===1?' (completa)':''}</option>`).join('')}</select>`;
+function simNew(){
+  simGraded=false;
+  simA=shuffle(Q).slice(0,20).map(q=>({q,ops:shuffle(q[2].map((o,i)=>({o,ok:i===0})))}));
+  $('#simA').innerHTML=simA.map((it,n)=>`<div class="q" id="sa${n}"><div class="hd">A${n+1}. ${it.q[1]}</div>
+  ${it.ops.map((op,k)=>`<label><input type="radio" name="sa${n}" value="${k}">${'abcd'[k]}. ${op.o}</label>`).join('')}
+  <div class="ex">✔ <b>${it.ops.find(o=>o.ok).o}</b>${it.q[3]?'. '+it.q[3]:''} <span class="tm">(repasa T${it.q[0]})</span></div></div>`).join('');
+  // Parte B: un escenario de comparación + uno de evolución/otros, como en el examen
+  const b1=shuffle([[0,1],[3],[6]])[0], b2=shuffle([[2],[4],[5]])[0];
+  $('#simB').innerHTML=[b1,b2].map((ids,n)=>{const first=scen[ids[0]];
+    const parts=ids.map((id,k)=>`<div style="margin-top:10px">${k?'<b>(b)</b> ':ids.length>1?'<b>(a)</b> ':''}${scen[id].d}</div>`).join('');
+    return `<div class="card simq"><h2>B${n+1} (1,6 puntos)</h2>${parts}
+    <textarea placeholder="Escribe qué gráfico harías, cómo lo dispondrías y por qué (puedes dibujarlo en papel)" style="width:100%;min-height:90px;margin-top:10px;padding:10px;border-radius:8px;border:1px solid var(--line);font:inherit"></textarea>
+    <div class="reveal">${ids.map(id=>`<h3 style="margin:8px 0 4px">${scen[id].t}</h3>${scen[id].s()}`).join('')}
+    <p><b>Autoevaluación:</b> ${selPts(1.6,[.25,.5,.75,1])} / 1,6 &nbsp;<span class="tm">Puntúa entero solo si elegiste el gráfico correcto <u>y</u> lo justificaste.</span></p></div></div>`}).join('');
+  // Parte C: 6 gráficos, respuesta abierta
+  const cs=shuffle(errs.map((e,i)=>i)).slice(0,6).sort((a,b)=>a-b);
+  $('#simC').innerHTML=cs.map((i,n)=>`<div class="card simq"><h2>C${n+1}</h2><div class="grid2"><div>${errs[i].svg()}</div><div>
+  <textarea placeholder="¿Tiene algún problema? ¿Cómo lo solucionarías?" style="width:100%;min-height:130px;padding:10px;border-radius:8px;border:1px solid var(--line);font:inherit"></textarea></div></div>
+  <div class="reveal">💡 <b>Problema:</b> ${errs[i].o[0]}.<br>${errs[i].s}<p><b>Autoevaluación:</b> ${selPts(3.4/6,[.5,1])} / 0,57 &nbsp;<span class="tm">Media nota si solo detectaste el problema, completa si además propusiste la solución.</span></p></div></div>`).join('');
+  $$('#sim .selfpts').forEach(s=>s.onchange=simTotal);
+  $('#simScore').style.display='none';
+}
+let simAscore=0;
+function simTotal(){
+  if(!simGraded)return;
+  const pb=$$('#simB .selfpts').reduce((a,s)=>a+ +s.value,0), pc=$$('#simC .selfpts').reduce((a,s)=>a+ +s.value,0);
+  const tot=simAscore+pb+pc;
+  $('#simScore').innerHTML=`Nota simulacro: <b>${tot.toFixed(2)} / 10</b> &nbsp;·&nbsp; A: ${simAscore.toFixed(2)}/3,4 &nbsp; B: ${pb.toFixed(2)}/3,2 &nbsp; C: ${pc.toFixed(2)}/3,4 <span class="tm" style="color:#b9c4d6">(B y C se actualizan al autoevaluarte)</span>`;
+  $('#simScore').style.display='block';
+}
+function simGrade(){
+  let ok=0,ko=0;const pts=3.4/20;
+  simA.forEach((it,n)=>{const el=$('#sa'+n),sel=el.querySelector('input:checked');el.classList.add('graded');
+    el.querySelectorAll('label').forEach((l,k)=>{l.classList.remove('right','wrong');if(it.ops[k].ok)l.classList.add('right')});
+    if(sel){if(it.ops[+sel.value].ok)ok++;else{ko++;sel.parentElement.classList.add('wrong')}}});
+  simAscore=Math.max(0,ok*pts-ko*pts/3);
+  $$('#sim .simq .reveal').forEach(r=>r.classList.add('on'));
+  simGraded=true;simTotal();window.scrollTo({top:$('#simScore').offsetTop-10,behavior:'smooth'});
+}
+$('#simNew').onclick=()=>{simNew();window.scrollTo(0,0)};$('#simGrade').onclick=simGrade;
+simNew();
+
+window.showErr=i=>{const c=$('#e'+i);c.querySelectorAll('label').forEach(l=>{if(l.dataset.ok==='true')l.classList.add('right');else if(l.querySelector('input').checked)l.classList.add('wrong')});c.querySelector('.reveal').classList.add('on')};
+</script>
+</body>
+</html>
